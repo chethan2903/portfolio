@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of Alex Chen - Computer Science & Design. Showcasing software systems, interactive design, and creative technology.">
+    <title>Alex Chen | Computer Science & Design</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet (with cache bust versioning) -->
+    <link rel="stylesheet" href="style.css?v=2.0">
+</head>
+<body>
+    <!-- Background grid overlays & glow lights -->
+    <div class="bg-grid-overlay"></div>
+    <div class="aurora-blob blob-1"></div>
+    <div class="aurora-blob blob-2"></div>
+    <div class="aurora-blob blob-3"></div>
+    
+    <!-- Interactive Mouse spotlight glow -->
+    <div class="mouse-glow" id="mouse-glow"></div>
+
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">Alex<span>Chen</span></a>
+            <button class="nav-toggle" aria-label="toggle navigation" id="nav-toggle">
+                <span class="hamburger"></span>
+            </button>
+            <nav class="nav-links" id="nav-links">
+                <a href="#home" class="nav-link-item active">Home</a>
+                <a href="#academics" class="nav-link-item">Academics</a>
+                <a href="#skills" class="nav-link-item">Skills</a>
+                <a href="#projects" class="nav-link-item">Projects</a>
+                <a href="#experience" class="nav-link-item">Experience</a>
+                <a href="#resume" class="nav-link-item">Resume</a>
+                <a href="#contact" class="nav-link-item">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="main-content">
+        
+        <!-- Section: Home / Hero -->
+        <section id="home" class="section hero-section">
+            <div class="hero-text-block reveal-element">
+                <span class="hero-badge">💻 Open to full-time roles | Graduation: June 2026</span>
+                <h1 class="hero-title">Designing Logic. Coding Experience.</h1>
+                <h2 class="hero-subtitle">Creative Technologist shaping <span id="typewriter" class="text-gradient"></span></h2>
+                <p class="hero-description">
+                    I am a final-year Computer Science and Design student at Metropolitan University of Technology. I specialize in building highly interactive interfaces, front-end graphics pipelines, and modular design systems that bridge the gap between engineering and aesthetics.
+                </p>
+                <div class="hero-actions">
+                    <a href="#projects" class="btn btn-primary">See Selected Work</a>
+                    <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+                </div>
+            </div>
+            
+            <div class="hero-interactive-showcase reveal-element">
+                <!-- Bento Card: Interactive UI Workspace -->
+                <div class="interactive-bento-card glass-card hover-tilt">
+                    <div class="card-header">
+                        <div class="window-dots">
+                            <span class="w-dot red"></span>
+                            <span class="w-dot yellow"></span>
+                            <span class="w-dot green"></span>
+                        </div>
+                        <span class="window-title">UI-Canvas-Render.ts</span>
+                    </div>
+                    <div class="interactive-sandbox">
+                        <svg class="sandbox-svg" viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Design Nodes and Coordinates -->
+                            <rect x="20" y="20" width="80" height="35" rx="6" fill="rgba(255, 255, 255, 0.02)" stroke="rgba(0, 245, 160, 0.15)" stroke-dasharray="3" />
+                            <text x="32" y="42" fill="rgba(255,255,255,0.4)" font-size="9" font-family="monospace">Node: Input</text>
+                            
+                            <line x1="100" y1="38" x2="160" y2="85" stroke="rgba(0, 210, 255, 0.4)" stroke-width="1.5" stroke-dasharray="4"/>
+                            
+                            <rect x="160" y="65" width="110" height="40" rx="6" fill="rgba(0, 245, 160, 0.03)" stroke="#00f5a0" stroke-width="1.2" />
+                            <text x="172" y="88" fill="#00f5a0" font-size="10" font-weight="600">Main Process</text>
+                            
+                            <line x1="215" y1="105" x2="140" y2="145" stroke="rgba(0, 245, 160, 0.4)" stroke-width="1.5"/>
+                            
+                            <rect x="80" y="130" width="90" height="35" rx="6" fill="rgba(0, 210, 255, 0.03)" stroke="#00d2ff" stroke-width="1" />
+                            <text x="92" y="151" fill="#00d2ff" font-size="9" font-family="monospace">renderOutput()</text>
+                            
+                            <!-- Dynamic Cursor Representation -->
+                            <path d="M220,130 L226,146 L218,141 L212,145 Z" fill="#00f5a0" />
+                            <circle cx="220" cy="130" r="3" fill="#00f5a0" />
+                            <text x="230" y="134" fill="#00f5a0" font-size="8" font-family="monospace">Cursor (220, 130)</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Academics -->
+        <section id="academics" class="section">
+            <div class="section-header reveal-element">
+                <span class="section-tag">Academic Pathway</span>
+                <h2 class="section-title">Education & Credentials</h2>
+                <div class="title-underline"></div>
+            </div>
+            
+            <!-- Bento Layout: Academics -->
+            <div class="bento-grid academics-bento">
+                <!-- Bento Tile 1: Primary Degree Details (Wide Card) -->
+                <div class="bento-tile tile-wide glass-card hover-tilt reveal-element">
+                    <div class="tile-icon-wrapper">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#00f5a0" stroke-width="1.5">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                            <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/>
+                        </svg>
+                    </div>
+                    <h3>B.Tech in Computer Science and Design</h3>
+                    <p class="tile-subtitle">Metropolitan University of Technology</p>
+                    <span class="tile-meta">September 2022 – May 2026 (Expected Graduation)</span>
+                    
+                    <div class="gpa-badge-container">
+                        <div class="gpa-item">
+                            <span class="gpa-val text-gradient">3.92</span>
+                            <span class="gpa-lbl">Cumulative GPA</span>
+                        </div>
+                        <div class="gpa-divider"></div>
+                        <div class="gpa-item">
+                            <span class="gpa-val text-gradient">Top 3%</span>
+                            <span class="gpa-lbl">Department Rank</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bento Tile 2: Coursework Highlights -->
+                <div class="bento-tile glass-card hover-tilt reveal-element">
+                    <h4>Core Coursework</h4>
+                    <div class="coursework-categories">
+                        <div class="course-group">
+                            <h5>Computing Foundations</h5>
+                            <div class="pill-container">
+                                <span class="pill">Algorithms</span>
+                                <span class="pill">Data Structures</span>
+                                <span class="pill">Computer Graphics</span>
+                            </div>
+                        </div>
+                        <div class="course-group">
+                            <h5>Interactive Design</h5>
+                            <div class="pill-container">
+                                <span class="pill">Human-Computer Interaction</span>
+                                <span class="pill">UI/UX Systems</span>
+                                <span class="pill">Interactive Media</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bento Tile 3: Awards & Recognition -->
+                <div class="bento-tile glass-card hover-tilt reveal-element">
+                    <h4>Honors & Awards</h4>
+                    <ul class="bento-list">
+                        <li>
+                            <span class="bullet"></span>
+                            <div>
+                                <strong>Department Merit Scholarship</strong>
+                                <span class="list-desc">Academic excellence award (2024, 2025)</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="bullet"></span>
+                            <div>
+                                <strong>1st Place - Creative Coding Hackathon</strong>
+                                <span class="list-desc">Coded a vector-based canvas renderer in 24 hours (2025)</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Skills -->
+        <section id="skills" class="section">
+            <div class="section-header reveal-element">
+                <span class="section-tag">Competence Dashboard</span>
+                <h2 class="section-title">Technical Skills</h2>
+                <div class="title-underline"></div>
+            </div>
+
+            <!-- Bento Layout: Skills Dashboard -->
+            <div class="bento-grid skills-bento">
+                <!-- Skill Group: Engineering -->
+                <div class="bento-tile glass-card hover-tilt reveal-element">
+                    <div class="tile-header-group">
+                        <div class="group-dot color-green"></div>
+                        <h4>Software Engineering</h4>
+                    </div>
+                    <div class="skills-pill-grid">
+                        <div class="skill-pill">
+                            <span>Python</span>
+                            <span class="strength">90%</span>
+                        </div>
+                        <div class="skill-pill">
+                            <span>TypeScript / JS</span>
+                            <span class="strength">95%</span>
+                        </div>
+                        <div class="skill-pill">
+                            <span>C++</span>
+                            <span class="strength">75%</span>
+                        </div>
+                        <div class="skill-pill">
+                            <span>WebGL / GLSL</span>
+                            <span class="strength">85%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill Group: Interactive Design -->
+                <div class="bento-tile glass-card hover-tilt reveal-element">
+                    <div class="tile-header-group">
+                        <div class="group-dot color-blue"></div>
+                        <h4>Visual & Interaction Design</h4>
+                    </div>
+                    <div class="skills-pill-grid">
+                        <div class="skill-pill">
+                            <span>Figma / Auto-layouts</span>
+                            <span class="strength">95%</span>
+                        </div>
+                        <div class="skill-pill">
+                            <span>Design Systems</span>
+                            <span class="strength">90%</span>
+                        </div>
+                        <div class="skill-pill">
+                            <span>UI Prototyping</span>
+                            <span class="strength">95%</span>
+                        </div>
+                        <div class="skill-pill">
+                            <span>Canvas Graphics</span>
+                            <span class="strength">90%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill Group: Tools & DevOps (Wide Card) -->
+                <div class="bento-tile tile-wide glass-card hover-tilt reveal-element">
+                    <div class="tile-header-group">
+                        <div class="group-dot color-teal"></div>
+                        <h4>Tools, Workflows & Methodologies</h4>
+                    </div>
+                    <p class="tile-desc-text">Familiar with enterprise development lifecycles, containerization, and collaboration methodologies.</p>
+                    <div class="skills-pill-grid grid-cols-4">
+                        <div class="skill-pill">
+                            <span>Git & Branching</span>
+                        </div>
+                        <div class="skill-pill">
+                            <span>Docker Containers</span>
+                        </div>
+                        <div class="skill-pill">
+                            <span>CI/CD Automations</span>
+                        </div>
+                        <div class="skill-pill">
+                            <span>Agile / Scrum (Jira)</span>
+                        </div>
+                        <div class="skill-pill">
+                            <span>Webpack / Vite</span>
+                        </div>
+                        <div class="skill-pill">
+                            <span>JSON APIs / REST</span>
+                        </div>
+                        <div class="skill-pill">
+                            <span>React Framework</span>
+                        </div>
+                        <div class="skill-pill">
+                            <span>Unit Testing</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Projects -->
+        <section id="projects" class="section">
+            <div class="section-header reveal-element">
+                <span class="section-tag">Case Studies</span>
+                <h2 class="section-title">Selected Projects</h2>
+                <div class="title-underline"></div>
+            </div>
+
+            <!-- Bento Filter Bar -->
+            <div class="bento-filter-container reveal-element">
+                <button class="bento-filter-btn active" data-filter="all">All Work</button>
+                <button class="bento-filter-btn" data-filter="graphics">Graphics / 3D</button>
+                <button class="bento-filter-btn" data-filter="web">Web Systems</button>
+                <button class="bento-filter-btn" data-filter="design">Interaction Design</button>
+            </div>
+
+            <!-- Bento Grid: Projects (Mixed Sizes) -->
+            <div class="bento-grid projects-bento" id="projects-grid">
+                <!-- Project 1: Aether3D (Wide Card) -->
+                <article class="bento-tile tile-wide project-tile glass-card hover-tilt reveal-element" data-category="graphics" data-project-id="aether3d">
+                    <div class="project-bento-visual">
+                        <svg class="proj-vector" viewBox="0 0 240 100" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="240" height="100" fill="rgba(255,255,255,0.01)" />
+                            <!-- Orbit lines -->
+                            <circle cx="120" cy="50" r="38" stroke="rgba(255,255,255,0.03)" stroke-width="1" fill="none" />
+                            <circle cx="120" cy="50" r="22" stroke="rgba(255,255,255,0.03)" stroke-width="1" fill="none" />
+                            <!-- Dynamic rendering graphic -->
+                            <polygon points="120,20 150,50 120,80 90,50" stroke="#00f5a0" stroke-width="1.2" fill="none" />
+                            <polygon points="120,28 142,50 120,72 98,50" stroke="#00d2ff" stroke-width="1" fill="none" opacity="0.6"/>
+                            <!-- Connecting nodes -->
+                            <line x1="120" y1="20" x2="120" y2="80" stroke="rgba(255,255,255,0.08)" stroke-width="0.75" stroke-dasharray="2"/>
+                            <line x1="90" y1="50" x2="150" y2="50" stroke="rgba(255,255,255,0.08)" stroke-width="0.75" stroke-dasharray="2"/>
+                            <circle cx="120" cy="50" r="4" fill="#00d2ff" />
+                            <circle cx="120" cy="20" r="3" fill="#00f5a0" />
+                            <circle cx="150" cy="50" r="3" fill="#00f5a0" />
+                            <circle cx="120" cy="80" r="3" fill="#00f5a0" />
+                            <circle cx="90" cy="50" r="3" fill="#00f5a0" />
+                        </svg>
+                    </div>
+                    <div class="project-bento-content">
+                        <div class="proj-badge-list">
+                            <span class="proj-badge">WebGL</span>
+                            <span class="proj-badge">Three.js</span>
+                            <span class="proj-badge">GLSL Shaders</span>
+                        </div>
+                        <h3>Aether3D: Interactive Graphics Engine</h3>
+                        <p class="proj-desc">A browser-based graphic rendering program modeling real-time fluid particle physics and coordinate vector collisions directly on the GPU.</p>
+                        <span class="read-more-link">Expand Case Study &rarr;</span>
+                    </div>
+                </article>
+
+                <!-- Project 2: NeoVibe (Standard Card) -->
+                <article class="bento-tile project-tile glass-card hover-tilt reveal-element" data-category="design" data-project-id="neovibe">
+                    <div class="project-bento-visual">
+                        <svg class="proj-vector" viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="120" height="80" fill="rgba(255,255,255,0.01)" />
+                            <!-- Audio waves -->
+                            <rect x="20" y="30" width="6" height="20" rx="3" fill="#00d2ff" opacity="0.6"/>
+                            <rect x="32" y="20" width="6" height="40" rx="3" fill="#00d2ff" />
+                            <rect x="44" y="35" width="6" height="10" rx="3" fill="#00d2ff" opacity="0.6"/>
+                            <rect x="56" y="10" width="6" height="60" rx="3" fill="#00f5a0" />
+                            <rect x="68" y="25" width="6" height="30" rx="3" fill="#00f5a0" />
+                            <rect x="80" y="40" width="6" height="10" rx="3" fill="#00f5a0" opacity="0.4"/>
+                            <rect x="92" y="30" width="6" height="20" rx="3" fill="#00f5a0" opacity="0.4"/>
+                        </svg>
+                    </div>
+                    <div class="project-bento-content">
+                        <div class="proj-badge-list">
+                            <span class="proj-badge">Figma</span>
+                            <span class="proj-badge">Web Audio API</span>
+                        </div>
+                        <h3>NeoVibe: Spatial Music Player</h3>
+                        <p class="proj-desc">Designing and building a spatial music control panel with audio node panning mapped to UI coordinates.</p>
+                        <span class="read-more-link">Expand Case Study &rarr;</span>
+                    </div>
+                </article>
+
+                <!-- Project 3: Synapse AI (Standard Card) -->
+                <article class="bento-tile project-tile glass-card hover-tilt reveal-element" data-category="web" data-project-id="synapse">
+                    <div class="project-bento-visual">
+                        <svg class="proj-vector" viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="120" height="80" fill="rgba(255,255,255,0.01)" />
+                            <!-- Nodes network -->
+                            <line x1="30" y1="30" x2="60" y2="20" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+                            <line x1="60" y1="20" x2="90" y2="40" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+                            <line x1="30" y1="30" x2="50" y2="60" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+                            <line x1="50" y1="60" x2="90" y2="40" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+                            <circle cx="30" cy="30" r="5" fill="#00f5a0" />
+                            <circle cx="60" cy="20" r="7" fill="#00d2ff" />
+                            <circle cx="90" cy="40" r="6" fill="#00f5a0" />
+                            <circle cx="50" cy="60" r="5" fill="#00d2ff" />
+                        </svg>
+                    </div>
+                    <div class="project-bento-content">
+                        <div class="proj-badge-list">
+                            <span class="proj-badge">React</span>
+                            <span class="proj-badge">WebSockets</span>
+                        </div>
+                        <h3>Synapse: Collaborative Mind Map</h3>
+                        <p class="proj-desc">A vector collaborative whiteboard with WebSocket synchronization and context AI generation nodes.</p>
+                        <span class="read-more-link">Expand Case Study &rarr;</span>
+                    </div>
+                </article>
+
+                <!-- Project 4: GlowFlow (Wide Card) -->
+                <article class="bento-tile tile-wide project-tile glass-card hover-tilt reveal-element" data-category="graphics" data-project-id="glowflow">
+                    <div class="project-bento-visual">
+                        <svg class="proj-vector" viewBox="0 0 240 100" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="240" height="100" fill="rgba(255,255,255,0.01)" />
+                            <!-- Generative path wave lines -->
+                            <path d="M10,50 Q60,10 120,50 T230,50" fill="none" stroke="#00f5a0" stroke-width="1.2" opacity="0.8"/>
+                            <path d="M10,60 Q60,20 120,60 T230,60" fill="none" stroke="#00d2ff" stroke-width="1" opacity="0.6"/>
+                            <path d="M10,40 Q60,0 120,40 T230,40" fill="none" stroke="#00f5a0" stroke-width="0.8" opacity="0.4"/>
+                        </svg>
+                    </div>
+                    <div class="project-bento-content">
+                        <div class="proj-badge-list">
+                            <span class="proj-badge">Canvas API</span>
+                            <span class="proj-badge">Generative Math</span>
+                            <span class="proj-badge">Physics Flows</span>
+                        </div>
+                        <h3>GlowFlow: Vector Flow Visualizer</h3>
+                        <p class="proj-desc">Interactive creative coding interface drawing dynamic velocity fields based on Perlin noise frameworks and mouse drag coordinate inputs.</p>
+                        <span class="read-more-link">Expand Case Study &rarr;</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Section: Experience -->
+        <section id="experience" class="section">
+            <div class="section-header reveal-element">
+                <span class="section-tag">Career History</span>
+                <h2 class="section-title">Experiences & Internships</h2>
+                <div class="title-underline"></div>
+            </div>
+
+            <!-- Bento Layout: Experience Timeline -->
+            <div class="bento-grid experience-bento">
+                <!-- Experience Card 1 -->
+                <div class="bento-tile tile-wide glass-card hover-tilt reveal-element">
+                    <div class="exp-header-group">
+                        <span class="exp-date">May 2025 – August 2025</span>
+                        <h3 class="role-name">UI/UX Systems Intern</h3>
+                        <h4 class="company-name">Zenith Automation Systems | Boston, MA</h4>
+                    </div>
+                    <ul class="exp-bullets">
+                        <li>Designed layout structures and components for web-based hardware panels using Figma tokens, boosting UI response ratings by 22%.</li>
+                        <li>Optimized real-time feedback canvases for robotic system nodes, resolving coordinate mapping lag.</li>
+                        <li>Drafted designer-developer interface style guides establishing responsive typography scales and grid systems.</li>
+                    </ul>
+                </div>
+
+                <!-- Experience Card 2 -->
+                <div class="bento-tile tile-wide glass-card hover-tilt reveal-element">
+                    <div class="exp-header-group">
+                        <span class="exp-date">September 2024 – May 2025</span>
+                        <h3 class="role-name">Research Assistant (HCI & Graphics)</h3>
+                        <h4 class="company-name">Intelligent Interfaces Laboratory | University</h4>
+                    </div>
+                    <ul class="exp-bullets">
+                        <li>Coded Python coordinates processing scripts mapping user gesture metrics captured by camera matrices.</li>
+                        <li>Configured WebGL visualizer outputs using Three.js and custom fragment shaders to map user coordinates in 3D plots.</li>
+                        <li>Assisted in documenting testing systems for virtual-reality mechanical arms controllers.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Resume -->
+        <section id="resume" class="section">
+            <div class="section-header reveal-element">
+                <span class="section-tag">Verify Qualifications</span>
+                <h2 class="section-title">Resume / CV</h2>
+                <div class="title-underline"></div>
+            </div>
+
+            <!-- Bento Layout: Resume Showcase -->
+            <div class="bento-grid resume-bento">
+                <div class="bento-tile tile-wide glass-card hover-tilt reveal-element">
+                    <div class="resume-bento-header">
+                        <div>
+                            <h3>Download Complete CV</h3>
+                            <p class="resume-desc">View a styled outline of qualifications or click to print / save the full ATS-friendly document.</p>
+                        </div>
+                        <button onclick="window.print()" class="btn btn-primary">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                            </svg>
+                            Save Resume PDF
+                        </button>
+                    </div>
+
+                    <div class="resume-ats-preview">
+                        <div class="resume-col">
+                            <h4 class="resume-sec-title">Education</h4>
+                            <div class="resume-item">
+                                <strong>Metropolitan University of Technology</strong>
+                                <span class="res-sub text-gradient">B.Tech in Computer Science & Design</span>
+                                <span class="res-detail">Graduation: May 2026 | GPA: 3.92 / 4.00</span>
+                            </div>
+                            
+                            <h4 class="resume-sec-title">Selected Projects</h4>
+                            <div class="resume-item">
+                                <strong>Aether3D Graphics Engine</strong>
+                                <span class="res-detail">• Offloaded rendering computations to GLSL vertex shaders, maintaining 60FPS.</span>
+                            </div>
+                        </div>
+
+                        <div class="resume-col">
+                            <h4 class="resume-sec-title">Core Skills</h4>
+                            <div class="skills-badge-list">
+                                <span class="badge-pill">Python</span>
+                                <span class="badge-pill">TypeScript</span>
+                                <span class="badge-pill">C++</span>
+                                <span class="badge-pill">WebGL / Three.js</span>
+                                <span class="badge-pill">Figma / Auto-layout</span>
+                                <span class="badge-pill">Git / Docker</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Contact -->
+        <section id="contact" class="section">
+            <div class="section-header reveal-element">
+                <span class="section-tag">Communication</span>
+                <h2 class="section-title">Get in Touch</h2>
+                <div class="title-underline"></div>
+            </div>
+
+            <!-- Bento Layout: Contact Grid -->
+            <div class="bento-grid contact-bento">
+                <!-- Contact info cards -->
+                <div class="bento-tile glass-card hover-tilt reveal-element">
+                    <h3>Contact Information</h3>
+                    <p class="contact-desc">Reach out for roles, project collaborations, or tech discussions. Response time is typically within 24 hours.</p>
+                    
+                    <div class="direct-channels">
+                        <div class="channel-card">
+                            <span class="ch-lbl">Email Address</span>
+                            <a href="mailto:alex.chen@metropolitan.edu" class="ch-val">alex.chen@metropolitan.edu</a>
+                        </div>
+                        <div class="channel-card">
+                            <span class="ch-lbl">LinkedIn Profile</span>
+                            <a href="https://linkedin.com/in/alex-chen-design" target="_blank" rel="noopener" class="ch-val">linkedin.com/in/alex-chen-design</a>
+                        </div>
+                        <div class="channel-card">
+                            <span class="ch-lbl">GitHub Repository</span>
+                            <a href="https://github.com/alexchen-design" target="_blank" rel="noopener" class="ch-val">github.com/alexchen-design</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="bento-tile glass-card hover-tilt reveal-element">
+                    <form id="contact-form" class="bento-form">
+                        <div class="bento-form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" required placeholder="John Doe">
+                        </div>
+                        <div class="bento-form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" required placeholder="john@example.com">
+                        </div>
+                        <div class="bento-form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" required placeholder="Portfolio discussion">
+                        </div>
+                        <div class="bento-form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" rows="4" required placeholder="Hi Alex, I'd love to..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-full">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Slide-in Right Case Study Drawer -->
+    <div class="drawer-overlay" id="drawer-overlay">
+        <div class="drawer-container glass-card">
+            <button class="drawer-close" id="drawer-close" aria-label="close drawer">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+            <div class="drawer-content" id="drawer-content">
+                <!-- Dynamically loaded by script -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Micro-toast success alert -->
+    <div class="custom-toast" id="custom-toast">
+        <div class="toast-content-wrapper">
+            <div class="toast-indicator-dot"></div>
+            <span id="toast-text">Message transmitted successfully!</span>
+        </div>
+    </div>
+
+    <!-- JavaScript Controller -->
+    <script src="script.js?v=2.0"></script>
+</body>
+</html>

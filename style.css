@@ -1,0 +1,1318 @@
+/* ==========================================================================
+   CSS Variables & Design Tokens (Cosmic Obsidian & Cyber Emerald)
+   ========================================================================== */
+:root {
+    --bg-dark: #02040a;
+    --bg-darker: #010204;
+    --bg-card: rgba(8, 10, 16, 0.75);
+    --border-card: rgba(0, 245, 160, 0.06);
+    --border-card-glow: rgba(0, 245, 160, 0.25);
+    
+    /* Cosmic / Engineering Gradients */
+    --accent-emerald: #00f5a0;
+    --accent-sapphire: #00d2ff;
+    --accent-mint: #34d399;
+    --accent-teal: #0d9488;
+    
+    /* Text Tokens */
+    --text-primary: #ffffff;
+    --text-secondary: #94a3b8;
+    --text-muted: #475569;
+    
+    /* Transition Engines */
+    --transition-premium: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-bounce: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ==========================================================================
+   Core Resets & Page Overlays
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    overflow-x: hidden;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.01em;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* Custom Web Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-darker);
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-emerald);
+}
+
+/* ==========================================================================
+   Background Overlay Patterns & Glows
+   ========================================================================== */
+.bg-grid-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -4;
+    background-image: radial-gradient(rgba(0, 245, 160, 0.02) 1.2px, transparent 1.2px);
+    background-size: 28px 28px;
+    pointer-events: none;
+}
+
+/* Floating Aurora Light Blobs */
+.aurora-blob {
+    position: fixed;
+    width: 550px;
+    height: 550px;
+    border-radius: 50%;
+    filter: blur(150px);
+    z-index: -5;
+    opacity: 0.16;
+    pointer-events: none;
+    animation: floatAurora 28s infinite alternate ease-in-out;
+}
+
+.blob-1 {
+    top: -15%;
+    left: 10%;
+    background: var(--accent-emerald);
+    animation-duration: 20s;
+}
+
+.blob-2 {
+    bottom: -15%;
+    right: 5%;
+    background: var(--accent-sapphire);
+    animation-duration: 26s;
+}
+
+.blob-3 {
+    top: 40%;
+    right: 30%;
+    background: var(--accent-teal);
+    animation-duration: 32s;
+}
+
+@keyframes floatAurora {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+    50% {
+        transform: translate(80px, 40px) scale(1.1);
+    }
+    100% {
+        transform: translate(-40px, -80px) scale(0.95);
+    }
+}
+
+/* Mouse cursor follower spotlight */
+.mouse-glow {
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 245, 160, 0.03) 0%, transparent 70%);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: -3;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+/* ==========================================================================
+   Scroll-Reveal Engine Styling
+   ========================================================================== */
+.reveal-element {
+    opacity: 0;
+    transform: translateY(28px) scale(0.98);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+
+.reveal-element.revealed {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Staggered transition offsets inside grids */
+.bento-grid .reveal-element:nth-child(1) { transition-delay: 0.05s; }
+.bento-grid .reveal-element:nth-child(2) { transition-delay: 0.15s; }
+.bento-grid .reveal-element:nth-child(3) { transition-delay: 0.25s; }
+.bento-grid .reveal-element:nth-child(4) { transition-delay: 0.35s; }
+
+/* ==========================================================================
+   Visual Badges & Typeface Gimmicks
+   ========================================================================== */
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    background: rgba(0, 245, 160, 0.03);
+    border: 1px solid rgba(0, 245, 160, 0.15);
+    border-radius: 30px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent-emerald);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 2rem;
+    font-family: 'Outfit', sans-serif;
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, var(--accent-emerald) 0%, var(--accent-sapphire) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.section-tag {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--accent-sapphire);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    display: block;
+    margin-bottom: 0.4rem;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    text-align: center;
+}
+
+.title-underline {
+    width: 32px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-emerald), var(--accent-sapphire));
+    margin: 1.1rem auto 0 auto;
+    border-radius: 1px;
+}
+
+/* ==========================================================================
+   Glassmorphic Tile Structures (Bento Cards)
+   ========================================================================== */
+.glass-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: 20px;
+    padding: 2.2rem;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+.glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(350px circle at var(--mouse-x, 0) var(--mouse-y, 0), rgba(0, 245, 160, 0.04), transparent 60%);
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.glass-card:hover::before {
+    opacity: 1;
+}
+
+.glass-card:hover {
+    border-color: var(--border-card-glow);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65), 0 0 25px rgba(0, 245, 160, 0.02);
+}
+
+/* 3D Magnetic Parallax Properties */
+.hover-tilt {
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition: transform 0.18s ease-out, border-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+/* Push interior elements slightly outward in 3D */
+.hover-tilt > * {
+    transform: translateZ(10px);
+}
+
+/* ==========================================================================
+   Header & Navigation Mechanics
+   ========================================================================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(2, 4, 10, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-card);
+    transition: var(--transition-premium);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.1rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.35rem;
+    font-weight: 800;
+    font-family: 'Outfit', sans-serif;
+    letter-spacing: -0.03em;
+}
+
+.logo span {
+    color: var(--accent-emerald);
+    font-weight: 400;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2.2rem;
+    align-items: center;
+}
+
+.nav-link-item {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: var(--transition-premium);
+    position: relative;
+    padding: 4px 0;
+}
+
+.nav-link-item:hover {
+    color: var(--text-primary);
+}
+
+.nav-link-item.active {
+    color: var(--accent-emerald);
+}
+
+/* Navigation Drawer button toggle */
+.nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.hamburger {
+    display: block;
+    width: 20px;
+    height: 1.5px;
+    background: var(--text-primary);
+    position: relative;
+    transition: var(--transition-premium);
+}
+
+.hamburger::before,
+.hamburger::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 1.5px;
+    background: var(--text-primary);
+    transition: var(--transition-premium);
+}
+
+.hamburger::before { top: -6px; }
+.hamburger::after { bottom: -6px; }
+
+/* ==========================================================================
+   Bento Grid Layout System
+   ========================================================================== */
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+}
+
+.bento-tile {
+    grid-column: span 6;
+    display: flex;
+    flex-direction: column;
+}
+
+.tile-wide {
+    grid-column: span 12;
+}
+
+/* ==========================================================================
+   Section: Home / Hero
+   ========================================================================== */
+.hero-section {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 4rem;
+    align-items: center;
+    padding-top: 10.5rem;
+    min-height: 85vh;
+}
+
+.hero-title {
+    font-size: 3.8rem;
+    line-height: 1.1;
+    margin-bottom: 0.8rem;
+    font-weight: 800;
+}
+
+.hero-subtitle {
+    font-size: 1.7rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 1.8rem;
+    height: 40px;
+}
+
+.hero-description {
+    color: var(--text-secondary);
+    font-size: 1.02rem;
+    margin-bottom: 2.8rem;
+    max-width: 530px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1.2rem;
+}
+
+/* Interactive Sandbox Bento Card */
+.hero-interactive-showcase {
+    display: flex;
+    justify-content: center;
+}
+
+.interactive-bento-card {
+    width: 330px;
+    height: 330px;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem !important;
+}
+
+.window-dots {
+    display: flex;
+    gap: 5px;
+}
+
+.w-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+.w-dot.red { background: #ef4444; }
+.w-dot.yellow { background: #f59e0b; }
+.w-dot.green { background: #10b981; }
+
+.window-title {
+    font-size: 0.72rem;
+    font-family: monospace;
+    color: var(--text-muted);
+    margin-left: auto;
+}
+
+.interactive-sandbox {
+    margin-top: 1rem;
+    flex-grow: 1;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255,255,255,0.02);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sandbox-svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* ==========================================================================
+   Section: Academics
+   ========================================================================== */
+.academics-bento .tile-wide {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2.2rem;
+    align-items: center;
+}
+
+.tile-icon-wrapper {
+    width: 64px;
+    height: 64px;
+    background: rgba(0, 245, 160, 0.03);
+    border: 1px solid rgba(0, 245, 160, 0.12);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.tile-subtitle {
+    color: var(--accent-emerald);
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+.tile-meta {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+.gpa-badge-container {
+    display: flex;
+    gap: 2rem;
+    margin-left: auto;
+    background: rgba(255,255,255,0.01);
+    border: 1px solid rgba(255,255,255,0.02);
+    padding: 1rem 2rem;
+    border-radius: 16px;
+    align-items: center;
+}
+
+.gpa-item {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+.gpa-val {
+    font-size: 2.2rem;
+    font-weight: 800;
+    font-family: 'Outfit', sans-serif;
+    line-height: 1;
+}
+
+.gpa-lbl {
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: 4px;
+}
+
+.gpa-divider {
+    width: 1px;
+    height: 40px;
+    background: rgba(255,255,255,0.06);
+}
+
+.coursework-categories {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.course-group h5 {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.pill-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.pill {
+    font-size: 0.72rem;
+    font-weight: 500;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 6px;
+    padding: 4px 10px;
+    color: var(--text-secondary);
+    transition: var(--transition-premium);
+}
+
+.pill:hover {
+    border-color: var(--accent-emerald);
+    color: var(--text-primary);
+}
+
+.bento-list {
+    list-style: none;
+    margin-top: 1rem;
+}
+
+.bento-list li {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 1.2rem;
+}
+
+.bento-list li:last-child {
+    margin-bottom: 0;
+}
+
+.bullet {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-sapphire);
+    margin-top: 8px;
+    flex-shrink: 0;
+}
+
+.bento-list li strong {
+    font-size: 0.92rem;
+    display: block;
+}
+
+.list-desc {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    display: block;
+    margin-top: 2px;
+}
+
+/* ==========================================================================
+   Section: Skills Bento Dashboard
+   ========================================================================== */
+.tile-header-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 1.5rem;
+}
+
+.group-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+.group-dot.color-green { background: var(--accent-emerald); }
+.group-dot.color-blue { background: var(--accent-sapphire); }
+.group-dot.color-teal { background: var(--accent-teal); }
+
+.skills-pill-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+}
+
+.skill-pill {
+    background: rgba(255, 255, 255, 0.01);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    padding: 0.8rem 1.2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: var(--transition-premium);
+}
+
+.skill-pill:hover {
+    border-color: rgba(0, 245, 160, 0.2);
+    background: rgba(255,255,255,0.03);
+    transform: scale(1.03);
+}
+
+.strength {
+    font-family: 'Outfit', sans-serif;
+    color: var(--accent-emerald);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.tile-desc-text {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.8rem;
+}
+
+.skills-pill-grid.grid-cols-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+/* ==========================================================================
+   Section: Projects Grid (Asymmetric Bento)
+   ========================================================================== */
+.bento-filter-container {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-top: 3rem;
+}
+
+.bento-filter-btn {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--text-secondary);
+    padding: 0.5rem 1.3rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-premium);
+}
+
+.bento-filter-btn:hover {
+    border-color: var(--accent-emerald);
+    color: var(--text-primary);
+}
+
+.bento-filter-btn.active {
+    background: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+}
+
+.projects-bento .project-tile {
+    cursor: pointer;
+}
+
+.projects-bento .tile-wide {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    padding: 0 !important;
+}
+
+.project-bento-visual {
+    background: rgba(0, 0, 0, 0.3);
+    border-right: 1px solid var(--border-card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    height: 100%;
+    min-height: 200px;
+    aspect-ratio: 16/10;
+}
+
+.project-tile:not(.tile-wide) .project-bento-visual {
+    border-right: none;
+    border-bottom: 1px solid var(--border-card);
+}
+
+.proj-vector {
+    width: 100%;
+    height: 100%;
+    transition: var(--transition-premium);
+}
+
+.project-tile:hover .proj-vector {
+    transform: scale(1.05);
+}
+
+.project-bento-content {
+    padding: 2.2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.proj-badge-list {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 0.8rem;
+    flex-wrap: wrap;
+}
+
+.proj-badge {
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: var(--accent-emerald);
+    border: 1px solid rgba(0, 245, 160, 0.15);
+    background: rgba(0, 245, 160, 0.02);
+    padding: 2px 6px;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.project-bento-content h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.6rem;
+    transition: var(--transition-premium);
+}
+
+.project-tile:hover h3 {
+    color: var(--accent-emerald);
+}
+
+.proj-desc {
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    margin-bottom: 1.5rem;
+}
+
+.read-more-link {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent-emerald);
+    font-family: 'Outfit', sans-serif;
+    transition: var(--transition-premium);
+}
+
+.project-tile:hover .read-more-link {
+    color: var(--accent-sapphire);
+    transform: translateX(4px);
+}
+
+/* ==========================================================================
+   Section: Experience Bento Timeline
+   ========================================================================== */
+.exp-header-group {
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+    padding-bottom: 1.2rem;
+    margin-bottom: 1.5rem;
+}
+
+.exp-date {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--accent-emerald);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: block;
+    margin-bottom: 0.4rem;
+}
+
+.role-name {
+    font-size: 1.4rem;
+    margin-bottom: 2px;
+}
+
+.company-name {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.exp-bullets {
+    list-style: none;
+}
+
+.exp-bullets li {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.8rem;
+    position: relative;
+    padding-left: 1.2rem;
+}
+
+.exp-bullets li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent-emerald);
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   Section: Resume Showcase
+   ========================================================================== */
+.resume-bento-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    padding-bottom: 1.8rem;
+    margin-bottom: 1.8rem;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+}
+
+.resume-desc {
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    margin-top: 2px;
+}
+
+.resume-ats-preview {
+    background: #010204;
+    border: 1px solid rgba(255,255,255,0.01);
+    border-radius: 12px;
+    padding: 2.2rem;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 3rem;
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+}
+
+.resume-sec-title {
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding-bottom: 6px;
+    margin-bottom: 1rem;
+    margin-top: 1.5rem;
+}
+
+.resume-sec-title:first-child {
+    margin-top: 0;
+}
+
+.resume-item {
+    margin-bottom: 1rem;
+}
+
+.resume-item strong {
+    display: block;
+    color: var(--text-primary);
+    font-size: 0.88rem;
+}
+
+.res-sub {
+    font-style: italic;
+    display: block;
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+.res-detail {
+    display: block;
+    margin-top: 3px;
+}
+
+.skills-badge-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 0.8rem;
+}
+
+.badge-pill {
+    padding: 5px 10px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.04);
+    border-radius: 6px;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   Section: Contact Panel & Bento Forms
+   ========================================================================== */
+.contact-bento .direct-channels {
+    margin-top: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.channel-card {
+    background: rgba(255,255,255,0.01);
+    border: 1px solid rgba(255,255,255,0.02);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition-premium);
+}
+
+.channel-card:hover {
+    border-color: rgba(0, 245, 160, 0.15);
+    background: rgba(255,255,255,0.02);
+    transform: scale(1.02);
+}
+
+.ch-lbl {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.ch-val {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-top: 4px;
+    transition: var(--transition-premium);
+}
+
+.ch-val:hover {
+    color: var(--accent-emerald);
+}
+
+.bento-form-group {
+    margin-bottom: 1.2rem;
+}
+
+.bento-form-group label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-family: 'Outfit', sans-serif;
+}
+
+.bento-form-group input,
+.bento-form-group textarea {
+    width: 100%;
+    background: #010204;
+    border: 1px solid rgba(255,255,255,0.03);
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.9rem;
+    transition: var(--transition-premium);
+}
+
+.bento-form-group input:focus,
+.bento-form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent-emerald);
+    box-shadow: 0 0 10px rgba(0, 245, 160, 0.05);
+}
+
+/* ==========================================================================
+   Slide-in Right Case Study Drawer
+   ========================================================================== */
+.drawer-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+.drawer-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.drawer-container {
+    position: fixed;
+    top: 0;
+    right: -560px;
+    width: 560px;
+    height: 100%;
+    background: rgba(2, 4, 10, 0.96);
+    border-left: 1px solid var(--border-card);
+    border-radius: 0;
+    z-index: 1001;
+    transition: right 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    padding: 3.5rem;
+    overflow-y: auto;
+}
+
+.drawer-overlay.open .drawer-container {
+    right: 0;
+}
+
+.drawer-close {
+    position: absolute;
+    top: 1.5rem;
+    left: 1.5rem;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: var(--transition-premium);
+}
+
+.drawer-close:hover {
+    color: var(--accent-emerald);
+    border-color: var(--accent-emerald);
+    transform: rotate(90deg);
+}
+
+.drawer-content {
+    margin-top: 1rem;
+}
+
+.drawer-title {
+    font-size: 2rem;
+    margin-bottom: 0.4rem;
+}
+
+.drawer-meta-list {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.drawer-meta-list span {
+    font-size: 0.72rem;
+    font-weight: 500;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 6px;
+    padding: 4px 8px;
+    color: var(--text-secondary);
+}
+
+.drawer-block {
+    margin-bottom: 1.8rem;
+}
+
+.drawer-block h4 {
+    color: var(--accent-emerald);
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid rgba(0, 245, 160, 0.12);
+    padding-bottom: 6px;
+    margin-bottom: 0.8rem;
+}
+
+.drawer-block p, .drawer-block ul {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+}
+
+.drawer-block ul {
+    list-style: none;
+}
+
+.drawer-block li {
+    margin-bottom: 6px;
+    position: relative;
+    padding-left: 1.2rem;
+}
+
+.drawer-block li::before {
+    content: '▫';
+    position: absolute;
+    left: 0;
+    color: var(--accent-emerald);
+}
+
+.drawer-actions {
+    margin-top: 2.5rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 1.5rem;
+    display: flex;
+    gap: 1rem;
+}
+
+/* ==========================================================================
+   Micro-toast feedback
+   ========================================================================== */
+.custom-toast {
+    position: fixed;
+    bottom: 2.5rem;
+    right: 2.5rem;
+    background: #010204;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    border-radius: 30px;
+    padding: 0.8rem 1.4rem;
+    z-index: 10000;
+    transform: translateY(80px);
+    opacity: 0;
+    transition: var(--transition-bounce);
+}
+
+.custom-toast.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.toast-content-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.toast-indicator-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 10px #10b981;
+}
+
+.custom-toast span {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    font-family: 'Outfit', sans-serif;
+}
+
+/* ==========================================================================
+   Responsive Media Queries
+   ========================================================================== */
+
+/* Large screens layout scaling */
+@media (max-width: 1024px) {
+    .bento-tile {
+        grid-column: span 12;
+    }
+    
+    .academics-bento .tile-wide {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .gpa-badge-container {
+        margin-left: 0;
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .skills-pill-grid.grid-cols-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .projects-bento .tile-wide {
+        grid-template-columns: 1fr;
+    }
+    
+    .project-bento-visual {
+        border-right: none;
+        border-bottom: 1px solid var(--border-card);
+    }
+}
+
+/* Tablet viewports */
+@media (max-width: 968px) {
+    .hero-section {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 3.5rem;
+        padding-top: 8rem;
+    }
+    
+    .hero-description {
+        margin: 0 auto 2.5rem auto;
+    }
+    
+    .hero-actions {
+        justify-content: center;
+    }
+    
+    .hero-interactive-showcase {
+        justify-content: center;
+    }
+}
+
+/* Mobile Devices */
+@media (max-width: 768px) {
+    html {
+        font-size: 15px;
+    }
+    
+    .section {
+        padding: 5rem 1.5rem 3rem 1.5rem;
+    }
+    
+    .nav-toggle {
+        display: block;
+    }
+    
+    .nav-links {
+        position: fixed;
+        top: 60px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 60px);
+        background: rgba(2, 4, 10, 0.98);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2.5rem;
+        transition: var(--transition-premium);
+        border-top: 1px solid var(--border-card);
+    }
+    
+    .nav-links.open {
+        left: 0;
+    }
+    
+    .hamburger.open {
+        background: transparent;
+    }
+    
+    .hamburger.open::before {
+        transform: rotate(45deg);
+        top: 0;
+    }
+    
+    .hamburger.open::after {
+        transform: rotate(-45deg);
+        bottom: 0;
+    }
+    
+    .resume-ats-preview {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .drawer-container {
+        width: 100%;
+        right: -100%;
+        padding: 2.2rem;
+    }
+}
